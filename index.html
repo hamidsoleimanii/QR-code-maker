@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="description" content="A considered, private QR code workshop. Create, style and download QR codes in your browser.">
+  <title>Fieldwork — QR Code Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Fieldwork home">
+      <span class="mark"><i></i><i></i><i></i><i></i></span>
+      <span>fieldwork<span class="wordmark-period">.</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="availability"><span class="live-dot"></span> ALL PROCESSING STAYS LOCAL</span>
+      <a class="top-link" href="#how-it-works">HOW IT WORKS <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="how-it-works">
+      <div class="intro-copy">
+        <p class="kicker"><span>01</span> / THE QR WORKSHOP</p>
+        <h1>Make it easy<br>to <em>connect.</em></h1>
+        <p class="intro-text">A small, thoughtful tool for turning the things you share into something people can scan.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-label label-top">SCAN TO OPEN</div>
+        <div class="qr-object">
+          <div class="object-face">
+            <span class="finder f1"><b></b></span><span class="finder f2"><b></b></span><span class="finder f3"><b></b></span>
+            <span class="qr-dots"></span>
+            <span class="object-stamp">FW—01</span>
+          </div>
+        </div>
+        <div class="floating-label label-bottom">MADE FOR SHARING</div>
+        <span class="art-cross cross-one">＋</span><span class="art-cross cross-two">✳</span>
+      </div>
+      <div class="intro-index"><span>01—05</span><span>CREATE / STYLE / SHARE</span></div>
+    </section>
+
+    <section class="workbench" aria-label="QR code creator">
+      <div class="workbench-heading">
+        <div><p class="kicker"><span>02</span> / BUILD YOUR CODE</p><h2>The workbench</h2></div>
+        <p class="step-note">No account. No upload.<br>Just a useful little tool.</p>
+      </div>
+
+      <div class="workspace">
+        <section class="editor">
+          <div class="section-bar"><span class="section-number">A</span><span>CONTENT</span><span class="bar-rule"></span><span class="bar-note">WHAT SHOULD IT OPEN?</span></div>
+          <div class="type-tabs" role="tablist" aria-label="QR content type">
+            <button class="type-tab active" data-type="url" role="tab" aria-selected="true">↗ <span>Website</span></button>
+            <button class="type-tab" data-type="text" role="tab" aria-selected="false">¶ <span>Text</span></button>
+            <button class="type-tab" data-type="wifi" role="tab" aria-selected="false">⌁ <span>Wi-Fi</span></button>
+            <button class="type-tab" data-type="email" role="tab" aria-selected="false">@ <span>Email</span></button>
+            <button class="type-tab" data-type="phone" role="tab" aria-selected="false">⌕ <span>Phone</span></button>
+          </div>
+
+          <form id="builder-form" novalidate>
+            <div class="field-group" data-panel="url">
+              <label for="url-value">Website address</label>
+              <input id="url-value" type="url" placeholder="https://yourwebsite.com" autocomplete="url">
+              <p class="field-hint">Include the full address, starting with https://</p>
+            </div>
+            <div class="field-group" data-panel="text" hidden>
+              <label for="text-value">Your message</label>
+              <textarea id="text-value" rows="4" maxlength="1800" placeholder="Write a note, instruction or short message…"></textarea>
+              <p class="field-hint">Plain text works too. Keep it concise for a simpler scan.</p>
+            </div>
+            <div class="field-group" data-panel="wifi" hidden>
+              <label for="wifi-name">Network name (SSID)</label>
+              <input id="wifi-name" type="text" placeholder="e.g. Studio Wi-Fi" autocomplete="off">
+              <label for="wifi-password" class="second-label">Password</label>
+              <input id="wifi-password" type="text" placeholder="Network password" autocomplete="off">
+              <div class="inline-field">
+                <label for="wifi-security">Security</label>
+                <select id="wifi-security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select>
+              </div>
+              <label class="check-line"><input id="wifi-hidden" type="checkbox"> Hidden network</label>
+            </div>
+            <div class="field-group" data-panel="email" hidden>
+              <label for="email-to">Email address</label>
+              <input id="email-to" type="email" placeholder="hello@example.com">
+              <label for="email-subject" class="second-label">Subject <span class="optional">OPTIONAL</span></label>
+              <input id="email-subject" type="text" placeholder="A quick hello">
+              <label for="email-body" class="second-label">Message <span class="optional">OPTIONAL</span></label>
+              <textarea id="email-body" rows="3" placeholder="What should the email say?"></textarea>
+            </div>
+            <div class="field-group" data-panel="phone" hidden>
+              <label for="phone-value">Phone number</label>
+              <input id="phone-value" type="tel" placeholder="+1 555 123 4567">
+              <p class="field-hint">Scanning opens the phone app with this number ready to call.</p>
+            </div>
+
+            <div class="field-error" id="field-error" role="alert" aria-live="polite"></div>
+            <div class="content-footer"><span id="content-count">0 characters</span><button type="button" class="text-button" id="clear-content">CLEAR CONTENT ↗</button></div>
+
+            <div class="section-bar style-bar"><span class="section-number">B</span><span>APPEARANCE</span><span class="bar-rule"></span><span class="bar-note">MAKE IT YOURS</span></div>
+            <div class="style-controls">
+              <div class="color-control"><label for="dark-color">Code colour</label><div class="color-input"><input id="dark-color" type="color" value="#17231f"><span id="dark-hex">#17231F</span></div></div>
+              <div class="color-control"><label for="light-color">Paper colour</label><div class="color-input"><input id="light-color" type="color" value="#ffffff"><span id="light-hex">#FFFFFF</span></div></div>
+              <div class="select-control"><label for="output-size">Image size</label><select id="output-size"><option value="256">Small · 256 px</option><option value="384" selected>Medium · 384 px</option><option value="512">Large · 512 px</option><option value="768">Print · 768 px</option></select></div>
+              <div class="select-control"><label for="error-level">Error correction</label><select id="error-level"><option value="L">Low · 7%</option><option value="M">Medium · 15%</option><option value="Q">Quartile · 25%</option><option value="H" selected>High · 30%</option></select></div>
+            </div>
+            <div class="editor-actions">
+              <button type="submit" class="create-button"><span>Generate QR code</span><span class="button-arrow">↗</span></button>
+              <span class="keyboard-note">PRESS ENTER TO CREATE</span>
+            </div>
+          </form>
+        </section>
+
+        <aside class="preview">
+          <div class="section-bar"><span class="section-number">C</span><span>YOUR OUTPUT</span><span class="bar-rule"></span><span class="bar-note">LIVE PREVIEW</span></div>
+          <div class="preview-paper" id="preview-paper">
+            <div class="paper-top"><span>FIELDWORK / QR OBJECT</span><span id="preview-id">NO. 001</span></div>
+            <div class="qr-stage" id="qr-stage">
+              <div class="empty-art" id="empty-art">
+                <div class="empty-qr"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                <span>YOUR CODE WILL APPEAR HERE</span>
+              </div>
+              <div id="qrcode" class="qr-code" aria-label="Generated QR code"></div>
+            </div>
+            <div class="paper-bottom"><span id="preview-kind">AWAITING INPUT</span><span class="preview-status"><i></i><span id="preview-state">NOT GENERATED</span></span></div>
+          </div>
+          <div class="output-details"><span class="detail-label">ENCODED CONTENT</span><p id="encoded-summary">Your finished QR code and its content will be shown here.</p></div>
+          <div class="output-actions" id="output-actions" hidden>
+            <button id="download-button" class="action-dark">↓ <span>Download PNG</span></button>
+            <button id="copy-button" class="action-light">▢ <span>Copy content</span></button>
+            <button id="print-button" class="action-light">↗ <span>Print</span></button>
+          </div>
+          <p class="action-message" id="action-message" aria-live="polite"></p>
+          <p class="privacy-footnote">↳ Your content is encoded in this browser. It is not sent to a server.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tool-notes">
+      <div><span class="note-index">03 / A NOTE</span><h2>Small details.<br><em>Useful outcomes.</em></h2></div>
+      <p>Use a website QR for a menu or portfolio, a Wi-Fi QR for guests, or an email QR to make getting in touch a little easier. Download the image and place it wherever people need a quick way in.</p>
+      <div class="note-stamp"><span>FIELDWORK</span><b>FW</b><span>TOOLS FOR EVERYDAY USE</span></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="wordmark" href="#"><span class="mark"><i></i><i></i><i></i><i></i></span><span>fieldwork<span class="wordmark-period">.</span></span></a><span>MADE WITH CARE · RUNS IN YOUR BROWSER</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
