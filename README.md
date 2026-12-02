@@ -9,7 +9,7 @@ Try the application:
 
 ## Preview
 
-![Fieldwork QR Code Workshop](app-preview.png)
+![Fieldwork QR Code Workshop](app-review.png)
 
 ## Design direction
 The previous neon glass-card aesthetic has been replaced with a warm editorial / print-workshop direction: paper-like surfaces, ink typography, restrained orange accents, fine rules, a small amount of grain, and deliberately composed spacing. Motion is used as detail rather than decoration.
