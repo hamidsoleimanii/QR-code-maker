@@ -7,6 +7,10 @@ A redesigned, responsive QR-code creator built with semantic HTML, CSS and vanil
 Try the application:
 [Fieldwork — QR Code Workshop](https://chimerical-beignet-0dbe9a.netlify.app)
 
+## Preview
+
+![Fieldwork QR Code Workshop](app-preview.png)
+
 ## Design direction
 The previous neon glass-card aesthetic has been replaced with a warm editorial / print-workshop direction: paper-like surfaces, ink typography, restrained orange accents, fine rules, a small amount of grain, and deliberately composed spacing. Motion is used as detail rather than decoration.
 
